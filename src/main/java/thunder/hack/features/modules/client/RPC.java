@@ -70,7 +70,7 @@ public final class RPC extends Module {
         if (thread != null && !thread.isInterrupted()) {
             thread.interrupt();
         }
-        rpc.Discord_Shutdown();
+        if (rpc != null) rpc.Discord_Shutdown();
     }
 
     @Override
@@ -79,7 +79,7 @@ public final class RPC extends Module {
     }
 
     public void startRpc() {
-        if (isDisabled()) return;
+        if (rpc == null || isDisabled()) return;
         if (!started) {
             started = true;
             DiscordEventHandlers handlers = new DiscordEventHandlers();

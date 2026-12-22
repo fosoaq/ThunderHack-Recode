@@ -2,9 +2,23 @@ package thunder.hack.utility.discord;
 
 import com.sun.jna.Native;
 import com.sun.jna.Library;
+import org.slf4j.LoggerFactory;
 
 public interface DiscordRPC extends Library {
-    DiscordRPC INSTANCE = Native.load("discord-rpc", DiscordRPC.class);
+    DiscordRPC INSTANCE = load();
+
+    /**
+     * Returns null when the native library cannot be loaded on this platform,
+     * so that a missing Rich Presence never takes the game down.
+     */
+    private static DiscordRPC load() {
+        try {
+            return Native.load("discord-rpc", DiscordRPC.class);
+        } catch (Throwable e) {
+            LoggerFactory.getLogger("ThunderHack").warn("Discord Rich Presence is unavailable: {}", e.getMessage());
+            return null;
+        }
+    }
     
     void Discord_UpdateHandlers(final DiscordEventHandlers p0);
     
